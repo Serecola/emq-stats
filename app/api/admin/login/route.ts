@@ -13,8 +13,8 @@ import { ADMIN_COOKIE, expectedSessionValue } from '@/lib/auth';
  * on the login path. The trade-offs are honest ones — a restart clears the
  * counters, and behind more than one instance each process keeps its own tally
  * (so the effective allowance multiplies). nginx's `limit_req` on this path is
- * the belt-and-braces answer to both; see the README's admin authentication
- * section.
+ * the belt-and-braces answer to both; see the admin-authentication section of
+ * `docs/INTERNALS.md`.
  */
 const MAX_FAILURES = 5;
 const LOCKOUT_MS = 10 * 60 * 1000;

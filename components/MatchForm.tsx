@@ -567,22 +567,23 @@ export default function MatchForm({
   }
 
   /**
-   * Detaches one uploaded export from this tournament, along with any scores
-   * entered against it. Confirmed, because the labels are truncated in the UI
-   * and two exports of the same game are easy to confuse — and on an existing
-   * tournament saving after this drops the file (and its scores) for good.
+   * Detaches one uploaded export from this tournament. The file is removed,
+   * but any scores typed against it are kept (they just stop being displayed
+   * once the file is gone). Confirmed, because the labels are truncated in the
+   * UI and two exports of the same game are easy to confuse. Removing it isn't
+   * saved until you save the tournament.
    */
   function removeFile(id: string, label?: string) {
     const name = label ? `"${label}"` : 'this file';
     if (
       !confirm(
-        `Remove ${name}?\n\nAny scores entered against it are dropped too. ` +
-          `Removing it from the list isn't saved until you save the tournament.`
+        `Remove ${name}?\n\nThe upload is detached, but any scores typed against it are kept. ` +
+          `Removing it isn't saved until you save the tournament.`
       )
     ) {
       return;
     }
-    detachFiles([id]);
+    setFiles((prev) => prev.filter((f) => f.id !== id));
   }
 
   /**
@@ -1478,7 +1479,7 @@ export default function MatchForm({
                                   }
                                   className="text-[0.65rem] text-textDim hover:text-taken"
                                 >
-                                  Remove Json
+                                  🗑️ json
                                 </button>
                               ) : null}
                               {/* "Clear Scores" drops only the typed scores, keeping
@@ -1492,7 +1493,7 @@ export default function MatchForm({
                                   }
                                   className="text-[0.65rem] text-textDim hover:text-taken"
                                 >
-                                  Clear Scores
+                                  🗑️ scores
                                 </button>
                               ) : null}
                             </div>
@@ -1639,7 +1640,7 @@ export default function MatchForm({
                     onClick={() => removeFile(c.id, exportDisplayLabel(c.label) || c.id)}
                     className="flex-shrink-0 text-xs text-textDim hover:text-taken"
                   >
-                    Remove Json
+                    🗑️ json
                   </button>
                 </div>
               ))}
@@ -1665,7 +1666,7 @@ export default function MatchForm({
                 onClick={() => removeFile(f.id, exportDisplayLabel(f.label) || f.id)}
                 className="flex-shrink-0 text-xs text-textDim hover:text-taken"
               >
-                Remove Json
+                🗑️ json
               </button>
             </div>
           ))}
